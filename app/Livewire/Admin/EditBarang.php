@@ -81,8 +81,9 @@ class EditBarang extends Component
         } else {
             $imagePath = $this->old_image;
         }
+        // dd($this->deskripsi);
 
-        $barcodePath = $this->generateQRCode($this->stock_code);
+        // $barcodePath = $this->generateQRCode($this->stock_code);
 
         $barang->update([
             'stock_code' => $this->stock_code,
@@ -91,7 +92,7 @@ class EditBarang extends Component
             'nama_barang' => $this->nama_barang,
             'deskripsi' => $this->deskripsi,
             'image' => $imagePath,
-            'image_barcode' => $barcodePath,
+            // 'image_barcode' => $barcodePath,
             'note' => $this->note,
             'location' => $this->location,
             'warehouse' => $this->warehouse,

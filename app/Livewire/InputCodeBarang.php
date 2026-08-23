@@ -2,9 +2,11 @@
 
 namespace App\Livewire;
 
+use App\Mail\SendEmail;
 use App\Models\Barang;
 use App\Models\StokHistory;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -58,12 +60,24 @@ class InputCodeBarang extends Component
         $this->barang->increment('qty', $this->qtyMasuk);
         $this->barang->increment('soh_odoo', $this->qtyMasuk);
 
+        $email = 'indraridho08@gmail.com';
+        $EmailData = [
+            'barang_id'    => $this->barang->id,
+            'barang_name'  => $this->barang->nama_barang,
+            'jumlah'       => $this->qtyMasuk,
+            'status'       => 'masuk',
+            'kerusakan'    => $this->kerusakanBarang,
+            'requested_by' => Auth::user()->name
+        ];
+        // dd($EmailData);
+        Mail::to($email)->send(new SendEmail($EmailData));
+
         StokHistory::create([
             'barang_id'    => $this->barang->id,
             'jumlah'       => $this->qtyMasuk,
             'kerusakan'    => $this->kerusakanBarang,
             'status'       => 'masuk',
-            'image'        => $imagePath, // ✅ simpan image
+            'image'        => $imagePath,
             'requested_by' => Auth::id(),
         ]);
 

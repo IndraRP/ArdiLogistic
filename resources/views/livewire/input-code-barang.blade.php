@@ -80,6 +80,15 @@
 
             <button class="btn btn-success w-100 mt-3" wire:click="submitMasuk">
                 Konfirmasi Barang Masuk
+                
+                <div wire:loading wire:target="submitMasuk">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                
+                    <p>Sedang memproses...</p>
+                </div>
+
             </button>
         </div>
     @endif

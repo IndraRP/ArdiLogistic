@@ -117,6 +117,15 @@
                         <div class="mt-4">
                             <button class="btn btn-danger" type="button" wire:click="minusStock">
                                 Ajukan Barang Keluar
+                                
+                                <div wire:loading wire:target="minusStock">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                
+                                    <p>Sedang memproses...</p>
+                                </div>
+    
                             </button>
 
                             <p class="text-muted mt-2">

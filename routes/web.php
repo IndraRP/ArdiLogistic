@@ -23,7 +23,9 @@ use App\Livewire\ScanIntro;
 use App\Livewire\ScanKeluar;
 use App\Livewire\ScanMasuk;
 use App\Livewire\Vendor\BuatBarcode;
+use App\Mail\SendEmail;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use Psy\ManualUpdater\Checker;
 

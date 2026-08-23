@@ -16,7 +16,6 @@ use Spatie\SimpleExcel\SimpleExcelReader;
 class BarangExcel extends Component
 {
     use WithFileUploads;
-
     public $excelFile;
     public $rows = [];        // data dari excel
     public $images = [];      // image per row (index-based)
@@ -38,7 +37,6 @@ class BarangExcel extends Component
         try {
             $this->dispatch('swal-loading');
 
-            // 🔥 AMBIL PATH FILE LIVEWIRE-TMP (TANPA STORE)
             $fullPath = $this->excelFile->getRealPath();
 
             // Baca excel langsung
@@ -50,7 +48,6 @@ class BarangExcel extends Component
 
             $this->images = [];
 
-            // 🔥 RESET FILE LIVEWIRE → otomatis hapus livewire-tmp
             $this->reset('excelFile');
 
             $this->dispatch('swal-success', [
@@ -67,7 +64,6 @@ class BarangExcel extends Component
             ]);
         }
     }
-
 
     /** Generate QR */
     public function generateQRCode($stockCode)
@@ -93,14 +89,23 @@ class BarangExcel extends Component
         DB::transaction(function () {
 
             foreach ($this->rows as $index => $row) {
+                // dd(
+                //     $this->rows,
+                //     array_keys($this->images),
+                //     $this->images
+                // );
 
                 // upload image
                 $imagePath = null;
                 if (isset($this->images[$index])) {
-                    $imagePath = $this->images[$index]
-                        ->store('barang', 'public');
+                    $imagePath = $this->images[$index]->store('barang', 'public'); 
                 }
+                // dd(
+                //     $imagePath,
+                //     Storage::disk('public')->exists($imagePath)
+                // );
 
+                // dd($imagePath);
                 // generate barcode
                 $barcodePath = $this->generateQRCode($row['stock_code']);
 
@@ -127,7 +132,6 @@ class BarangExcel extends Component
                     ]
                 );
 
-                // 👉 simpan ke stok_history
                 StokHistory::create([
                     'barang_id'   => $barang->id,
                     'jumlah'      => (int) $row['qty'],

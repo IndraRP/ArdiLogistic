@@ -53,13 +53,13 @@
 
         <div class="row g-3">
 
-            {{-- STOK < 100 --}}
+            {{-- STOK > 100 --}}
             <div class="col-md-4">
                 <div class="card border-success h-100 shadow-sm">
                     <div class="card-body">
                         <h6 class="fw-bold text-success mb-3">
-                            Stok < 100 <span class="badge bg-success float-end">
-                                {{ $barangDibawah100->count() }}
+                            Stok diatas 50 <span class="badge bg-success float-end">
+                                Total : {{ $barangDibawah100->count() }}
                                 </span>
                         </h6>
 
@@ -86,8 +86,8 @@
                 <div class="card border-warning h-100 shadow-sm">
                     <div class="card-body">
                         <h6 class="fw-bold text-warning mb-3">
-                            Stok < 50 <span class="badge bg-warning text-dark float-end">
-                                {{ $barangDibawah50->count() }}
+                            Stok dibawah 50 <span class="badge bg-warning text-dark float-end">
+                                Total : {{ $barangDibawah50->count() }}
                                 </span>
                         </h6>
 
@@ -114,8 +114,8 @@
                 <div class="card border-danger h-100 shadow-sm">
                     <div class="card-body">
                         <h6 class="fw-bold text-danger mb-3">
-                            Stok < 20 <span class="badge bg-danger float-end">
-                                {{ $barangDibawah20->count() }}
+                            Stok dibawah 20 <span class="badge bg-danger float-end">
+                                Total : {{ $barangDibawah20->count() }}
                                 </span>
                         </h6>
 

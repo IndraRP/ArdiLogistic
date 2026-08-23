@@ -120,6 +120,15 @@
                         <div class="mt-4">
                             <button class="btn btn-success" wire:click="addStock">
                                 Ajukan Tambah Stok
+
+                                <div wire:loading wire:target="addStock">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                
+                                    <p>Sedang memproses...</p>
+                                </div>
+    
                             </button>
 
                             <p class="text-muted mt-2">

@@ -2,10 +2,12 @@
 
 namespace App\Livewire;
 
+use App\Mail\SendEmail;
 use App\Models\Barang;
 use App\Models\StokHistory;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -31,7 +33,6 @@ class ScanMasuk extends Component
 
     public function mount()
     {
-
         $this->scanning = true;
         $this->productDescription = null;
         if (!auth()->check()) {
@@ -95,7 +96,6 @@ class ScanMasuk extends Component
                 $qtyLama = (int) $barang->qty;
                 $qtyBaru = $qtyLama + $qtyMasuk;
 
-                // ✅ Update stok barang
                 $barang->update([
                     'qty' => $qtyBaru,
                     'soh_odoo' => $qtyBaru,
@@ -108,7 +108,19 @@ class ScanMasuk extends Component
                         ->store('kondisi_barang/masuk', 'public');
                 }
 
-                // ✅ Insert ke stok history
+                // dd('test');
+
+                $email = 'indraridho08@gmail.com';
+                $EmailData = [
+                    'barang_id'    => $barang->id,
+                    'barang_name'  => $barang->nama_barang,
+                    'jumlah'       => $qtyMasuk,
+                    'status'       => 'masuk',
+                    'kerusakan'    => $this->kerusakan,
+                    'requested_by' => Auth::user()->name
+                ];
+                Mail::to($email)->send(new SendEmail($EmailData));
+
                 StokHistory::create([
                     'barang_id'    => $barang->id,
                     'jumlah'       => $qtyMasuk,
@@ -129,6 +141,9 @@ class ScanMasuk extends Component
             session()->flash('message', implode('<br>', $messages));
             return redirect('/ScanMasuk');
         }
+    }
+
+    public function SendEmail($Email){
     }
 
     public function resumeScanning()

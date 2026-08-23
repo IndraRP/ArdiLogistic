@@ -2,11 +2,13 @@
 
 namespace App\Livewire;
 
+use App\Mail\SendEmail;
 use App\Models\Barang;
 use App\Models\StokHistory;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -98,7 +100,6 @@ class ScanKeluar extends Component
             try {
                 DB::transaction(function () use ($barang, $qtyKeluar) {
 
-                    // ✅ Kurangi stok
                     $barang->update([
                         'qty' => $barang->qty - $qtyKeluar,
                         'soh_odoo' => $barang->soh_odoo - $qtyKeluar
@@ -112,7 +113,17 @@ class ScanKeluar extends Component
                             ->store('kondisi_barang/masuk', 'public');
                     }
 
-                    // ✅ Simpan ke stok history
+                    $email = 'indraridho08@gmail.com';
+                    $EmailData = [
+                        'barang_id'    => $barang->id,
+                        'barang_name'  => $barang->nama_barang,
+                        'jumlah'       => $qtyKeluar,
+                        'status'       => 'keluar',
+                        'kerusakan'    => $this->kerusakan,
+                        'requested_by' => Auth::user()->name
+                    ];
+                    Mail::to($email)->send(new SendEmail($EmailData));
+
                     StokHistory::create([
                         'barang_id'    => $barang->id,
                         'jumlah'       => $qtyKeluar,

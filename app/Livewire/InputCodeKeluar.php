@@ -2,10 +2,12 @@
 
 namespace App\Livewire;
 
+use App\Mail\SendEmail;
 use Livewire\Component;
 use App\Models\Barang;
 use App\Models\StokHistory;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Livewire\WithFileUploads;
 
 class InputCodeKeluar extends Component
@@ -61,6 +63,18 @@ class InputCodeKeluar extends Component
 
         $this->barang->decrement('qty', $this->qtyKeluar);
         $this->barang->decrement('soh_odoo', $this->qtyKeluar);
+
+        $email = 'indraridho08@gmail.com';
+        $EmailData = [
+            'barang_id'    => $this->barang->id,
+            'barang_name'  => $this->barang->nama_barang,
+            'jumlah'       => $this->qtyKeluar,
+            'status'       => 'keluar',
+            'kerusakan'    => $this->kerusakanBarang,
+            'requested_by' => Auth::user()->name
+        ];
+        // dd($EmailData);
+        Mail::to($email)->send(new SendEmail($EmailData));
 
         StokHistory::create([
             'barang_id'    => $this->barang->id,
